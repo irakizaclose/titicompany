@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}TITI Company Home{% endblock %}
+
+{% block content %}
+<h1>Welcome to TITI Company</h1>
+<p>We train students in software development and IT skills.</p>
+<a class="btn" href="/register">Register for Training</a>
+
+<!-- ====== Course Menu Section ====== -->
+<section class="menu-section">
+    <h2>Our Training Courses</h2>
+    <div class="courses-container">
+        <div class="course-card">
+            <h3>Python Programming</h3>
+            <p>Learn the fundamentals of Python and build real-world projects.</p>
+            <a href="/register" class="btn">Join Now</a>
+        </div>
+
+        <div class="course-card">
+            <h3>Web Development</h3>
+            <p>Become a full-stack web developer using HTML, CSS, JS, and Flask.</p>
+            <a href="/register" class="btn">Join Now</a>
+        </div>
+
+        <div class="course-card">
+            <h3>Data Science</h3>
+            <p>Analyze data, build models, and gain insights using Python tools.</p>
+            <a href="/register" class="btn">Join Now</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="admin-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>TITI Admin</h2>
+        <ul class="sidebar-menu">
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="#registrations">Registrations</a></li>
+    <li><a href="#contacts">Contacts</a></li>
+    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+</ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+
+        <!-- Registrations Section -->
+        <section id="registrations" class="section">
+            <h2>Registrations</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reg in registrations %}
+                    <tr>
+                        <td>{{ reg[0] }}</td>
+                        <td>{{ reg[1] }}</td>
+                        <td>{{ reg[2] }}</td>
+                        <td>{{ reg[3] }}</td>
+                        <td>
+                            
+                            <form method="POST" action="/delete_registration/{{ reg[0] }}" onsubmit="return confirm('Delete this registration?');" style="display:inline;">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+</ul>
+
+
+        <!-- Contacts Section -->
+        <section id="contacts" class="section">
+            <h2>Contact Messages</h2>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for msg in contacts %}
+                    <tr>
+                        <td>{{ msg[0] }}</td>
+                        <td>{{ msg[1] }}</td>
+                        <td>{{ msg[2] }}</td>
+                        <td>{{ msg[3] }}</td>
+                        <td>
+                            
+                            <form method="POST" action="/delete_contact/{{ msg[0] }}" onsubmit="return confirm('Delete this message?');" style="display:inline;">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+{% endblock %}

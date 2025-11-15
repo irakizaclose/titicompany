@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-papz..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>{% block title %}TITI Company{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <ul class="navbar">
+            <li><a href="/">Home</a></li>
+            <li><a href="/register">Register</a></li>
+            <li><a href="/courses">Courses</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/admin">Admin</a></li>
+            <li><a href="/login">login</a></li>
+        </ul>
+    </nav>
+<script>
+document.querySelectorAll('.sidebar-menu a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('section');
+    const menuLinks = document.querySelectorAll('.sidebar-menu a[href^="#"]');
+
+    // Smooth scroll for internal links
+    menuLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Highlight active menu item on scroll
+    window.addEventListener('scroll', function() {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 60;
+            if(window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        menuLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+});
+</script>
+
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+    <!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <p>&copy; {{ current_year }} TITI Company. All Rights Reserved.</p>
+        <p>
+            <a href="/">Home</a> |
+            <a href="/courses">Courses</a> |
+            <a href="/contact">Contact</a>
+        </p>
+        <script>
+// Get the button
+const backToTopBtn = document.getElementById("backToTop");
+
+// Show button when user scrolls down 100px
+window.onscroll = function() {
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        backToTopBtn.style.display = "block";
+    } else {
+        backToTopBtn.style.display = "none";
+    }
+};
+
+// Click event scrolls to top
+backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+</script>
+
+        <!-- Back to Top Button -->
+<button id="backToTop" title="Go to top">&#8679;</button>
+        <p class="social-icons">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>

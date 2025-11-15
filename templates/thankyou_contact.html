@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Registration Successful{% endblock %}
+
+{% block content %}
+<div class="thankyou-card">
+    <h2>🎉 Thank you, {{ name }}!</h2>
+    <p>You successfully registered for the <strong>{{ course }}</strong> course.</p>
+    <p>We’ll contact you soon at <strong>{{ email }}</strong>.</p>
+    <a class="btn" href="/">Return Home</a>
+</div>
+{% endblock %}

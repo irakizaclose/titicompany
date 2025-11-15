@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Our Courses{% endblock %}
+
+{% block content %}
+<h2>Our Available Courses</h2>
+<div class="courses-container">
+    <div class="course-card">
+        <h3>Python Programming</h3>
+        <p>Master Python basics, data structures, and projects.</p>
+        <a href="/register" class="btn">Enroll Now</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS, JavaScript, and backend with Flask.</p>
+        <a href="/register" class="btn">Enroll Now</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Data Science</h3>
+        <p>Work with pandas, NumPy, and data visualization tools.</p>
+        <a href="/register" class="btn">Enroll Now</a>
+    </div>
+</div>
+{% endblock %}
